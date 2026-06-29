@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "sjtu-llm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "sjtu-llm",
+      "options": {
+        "baseURL": "https://models.sjtu.edu.cn/api/v1",
+        "apiKey": "{env:SJTU_LLM_API_KEY}"
+      },
+      "models": {
+        "deepseek-reasoner": {
+          "name": "DeepSeek",
+          "limit": {
+            "context": 192000,
+            "output": 8192
+          }
+        },
+        "qwen": {
+          "name": "Qwen",
+          "limit": {
+            "context": 256000,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "model": "sjtu-llm/deepseek-reasoner",
+  "small_model": "sjtu-llm/qwen"
+}
